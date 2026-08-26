@@ -95,28 +95,4 @@ export class GitHubClient {
 
     return this.getPullRequest(latestMerged.number);
   }
-
-  /** Get all PRs authored by Jules bot */
-  async getJulesPRs(): Promise<
-    Array<{ number: number; title: string; url: string; state: string }>
-  > {
-    const prs = await this.request<
-      Array<{
-        number: number;
-        title: string;
-        html_url: string;
-        state: string;
-        user: { login: string };
-      }>
-    >(`/repos/${this.repo}/pulls?state=all&per_page=30`);
-
-    return prs
-      .filter((pr) => pr.user?.login === "jules[bot]" || pr.user?.login === "google-jules[bot]")
-      .map((pr) => ({
-        number: pr.number,
-        title: pr.title,
-        url: pr.html_url,
-        state: pr.state,
-      }));
-  }
 }
