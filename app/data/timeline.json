@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pr-1",
+    "date": "2025-02-20",
+    "title": "Initial repository setup & automation workflow",
+    "description": "Set up the Next.js foundation, Tailwind styling, and GitHub Actions automation pipeline for building in public.",
+    "url": "https://github.com/example/build-in-public/pull/1",
+    "number": 1
+  },
+  {
+    "id": "pr-2",
+    "date": "2025-02-21",
+    "title": "Dark mode landing hero with gradient branding",
+    "description": "Crafted the initial hero section featuring sleek dark mode aesthetics and indigo-to-pink gradient text accents.",
+    "url": "https://github.com/example/build-in-public/pull/2",
+    "number": 2
+  },
+  {
+    "id": "pr-3",
+    "date": "2025-02-22",
+    "title": "Add progress timeline component for public build journey",
+    "description": "Implemented interactive vertical timeline displaying PR history, timestamps, descriptions, and pull request links.",
+    "url": "https://github.com/example/build-in-public/pull/3",
+    "number": 3
+  }
+]

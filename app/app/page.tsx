@@ -1,7 +1,9 @@
+import Timeline from "../components/Timeline";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8">
-      <div className="max-w-2xl text-center space-y-8">
+    <main className="flex min-h-screen flex-col items-center p-8">
+      <div className="max-w-2xl text-center space-y-8 my-16">
         <div className="space-y-4">
           <h1 className="text-5xl md:text-6xl font-bold">
             <span className="gradient-text">Build in Public</span>
@@ -13,7 +15,7 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col items-center gap-4 pt-8">
-          <div className="flex gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <span className="px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-sm">
               Built by Jules
             </span>
@@ -31,6 +33,8 @@ export default function Home() {
           </p>
         </div>
       </div>
+
+      <Timeline />
     </main>
   );
 }
