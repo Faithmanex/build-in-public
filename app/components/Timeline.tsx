@@ -13,6 +13,16 @@ interface TimelineProps {
   entries?: TimelineEntry[];
 }
 
+function isSafeUrl(url: string): boolean {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export default function Timeline({ entries = initialTimelineData }: TimelineProps) {
   return (
     <section className="w-full max-w-4xl mx-auto px-4 py-16">
@@ -31,47 +41,51 @@ export default function Timeline({ entries = initialTimelineData }: TimelineProp
           aria-hidden="true"
         />
 
-        {entries.map((item, index) => (
-          <div key={item.id || index} className="relative group">
-            {/* Timeline Dot with Glow */}
-            <div
-              className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-[#0a0a0f] border-2 border-indigo-400 group-hover:border-pink-400 group-hover:scale-125 transition-all duration-300 shadow-[0_0_10px_rgba(168,85,247,0.5)]"
-              aria-hidden="true"
-            />
+        {entries.map((item, index) => {
+          const safeUrl = isSafeUrl(item.url) ? item.url : "#";
 
-            <div className="bg-gray-900/40 backdrop-blur-sm border border-gray-800/80 rounded-xl p-6 transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_4px_20px_rgba(99,102,241,0.1)]">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2">
-                  {item.number && (
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border border-indigo-500/30">
-                      PR #{item.number}
-                    </span>
-                  )}
-                  <time className="text-xs md:text-sm text-gray-400 font-mono">
-                    {item.date}
-                  </time>
+          return (
+            <div key={item.id || index} className="relative group">
+              {/* Timeline Dot with Glow */}
+              <div
+                className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-[#0a0a0f] border-2 border-indigo-400 group-hover:border-pink-400 group-hover:scale-125 transition-all duration-300 shadow-[0_0_10px_rgba(168,85,247,0.5)]"
+                aria-hidden="true"
+              />
+
+              <div className="bg-gray-900/40 backdrop-blur-sm border border-gray-800/80 rounded-xl p-6 transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_4px_20px_rgba(99,102,241,0.1)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2">
+                    {item.number && (
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border border-indigo-500/30">
+                        PR #{item.number}
+                      </span>
+                    )}
+                    <time className="text-xs md:text-sm text-gray-400 font-mono">
+                      {item.date}
+                    </time>
+                  </div>
+
+                  <a
+                    href={safeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-400 hover:text-pink-300 transition-colors w-fit"
+                  >
+                    View Pull Request &rarr;
+                  </a>
                 </div>
 
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-purple-400 hover:text-pink-300 transition-colors w-fit"
-                >
-                  View Pull Request &rarr;
-                </a>
+                <h3 className="text-lg md:text-xl font-semibold text-gray-100 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-indigo-300 group-hover:via-purple-300 group-hover:to-pink-300 transition-all duration-300">
+                  {item.title}
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-400 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-
-              <h3 className="text-lg md:text-xl font-semibold text-gray-100 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-indigo-300 group-hover:via-purple-300 group-hover:to-pink-300 transition-all duration-300">
-                {item.title}
-              </h3>
-
-              <p className="mt-2 text-sm text-gray-400 leading-relaxed">
-                {item.description}
-              </p>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
