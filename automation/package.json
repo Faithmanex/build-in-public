@@ -7,7 +7,8 @@
     "post": "tsx src/index.ts",
     "pipeline": "tsx src/pipeline.ts",
     "screenshot": "tsx src/screenshot.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/**/*.test.ts"
   },
   "dependencies": {
     "playwright": "^1.48.0",

@@ -68,7 +68,7 @@ HASHTAGS: <comma-separated hashtags without # symbol>
 Keep it real. This is someone building in public.`;
 }
 
-function parseCaptionResponse(
+export function parseCaptionResponse(
   text: string,
   pr: PullRequestInfo
 ): SocialPost {
