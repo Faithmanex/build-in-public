@@ -1,0 +1,58 @@
+name: Build in Public — Auto Capture
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+jobs:
+  capture-update:
+    # Only run when a PR is merged (not just closed)
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the app
+        run: npm run build --workspace app
+
+      - name: Start the app
+        run: |
+          npm run start --workspace app &
+          sleep 5
+          # Wait for the app to be ready
+          curl --retry 5 --retry-delay 2 http://localhost:3000
+
+      - name: Run the pipeline
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PREVIEW_URL: http://localhost:3000
+        run: npm run post
+
+      - name: Upload screenshot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot
+          path: screenshots/
+          retention-days: 7

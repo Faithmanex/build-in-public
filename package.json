@@ -1,0 +1,16 @@
+{
+  "name": "build-in-public",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["app", "automation"],
+  "scripts": {
+    "dev": "npm run dev --workspace app",
+    "build": "npm run build --workspace app",
+    "start": "npm run start --workspace app",
+    "post": "npm run post --workspace automation",
+    "pipeline": "npm run pipeline --workspace automation"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
